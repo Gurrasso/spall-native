@@ -420,7 +420,7 @@ _resolve_key :: proc(x_display: ^xlib.Display, keycode: u8) -> KeyType {
 }
 
 _x11_get_window_property :: proc(gfx: ^GFX_Context, window: xlib.Window, property: xlib.Atom, type: xlib.Atom, val: ^rawptr) -> uint {
-	data : rawptr
+	data : [^]u8
 	actual_type: xlib.Atom
 	actual_fmt: i32
 	item_count, bytes_after: uint
